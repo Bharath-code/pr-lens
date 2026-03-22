@@ -1,0 +1,24 @@
+name: 'PR Analyzer'
+description: 'Analyze PRs for risk, size, and estimate human review time.'
+author: 'Bharath'
+
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  github-token:
+    description: 'The GitHub token used to create an authenticated client'
+    default: ${{ github.token }}
+    required: true
+  api-token:
+    description: 'Shared secret used to authenticate this action with the PR Analyzer API'
+    required: true
+  api-url:
+    description: 'The URL of your deployed PR Analyzer API'
+    default: 'https://staging.pr-analyzer.com' # Change this later
+    required: false
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
